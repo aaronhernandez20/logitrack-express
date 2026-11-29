@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
+
+import { PackageService } from '../services/package.service';
 
 @Component({
   selector: 'app-home',
@@ -8,5 +10,8 @@ import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
   imports: [IonHeader, IonToolbar, IonTitle, IonContent],
 })
 export class HomePage {
-  constructor() {}
+  private readonly packageService = inject(PackageService);
+
+  readonly totalPackages = this.packageService.totalPackages;
+  readonly pendingPackages = this.packageService.pendingPackages;
 }
