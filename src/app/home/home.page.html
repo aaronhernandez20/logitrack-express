@@ -1,11 +1,13 @@
 <ion-header [translucent]="true">
   <ion-toolbar color="primary">
-    <ion-title>LogiTrack Express</ion-title>
-    <ion-note slot="end" class="pendientes" color="light">Pendientes: {{ pendingPackages() }}</ion-note>
+    <ion-title class="titulo">LogiTrack Express</ion-title>
+    <ion-buttons slot="end">
+      <ion-note class="pendientes" color="light">Pendientes: {{ pendingPackages() }}</ion-note>
+    </ion-buttons>
   </ion-toolbar>
 
   <ion-toolbar>
-    <ion-segment [value]="prioridadSeleccionada()" (ionChange)="cambiarPrioridad($event)">
+    <ion-segment [(ngModel)]="prioridadSeleccionada">
       <ion-segment-button value="ALL">
         <ion-label>Todas</ion-label>
       </ion-segment-button>
@@ -24,9 +26,8 @@
   <ion-toolbar>
     <ion-searchbar
       placeholder="Buscar por código (LTK-XXXX-ES)"
-      [value]="textoBusqueda()"
+      [(ngModel)]="textoBusqueda"
       [debounce]="250"
-      (ionInput)="buscar($event)"
     ></ion-searchbar>
   </ion-toolbar>
 </ion-header>
@@ -35,27 +36,8 @@
   <ion-list>
     @for (paquete of paquetesFiltrados(); track paquete.id) {
     <ion-item-sliding #sliding>
-      <ion-item
-        class="paquete"
-        [class.critico]="paquete.priority === 'CRITICAL'"
-        [class.rechazado]="paquete.status === 'REJECTED'"
-      >
-        <ion-icon slot="start" name="cube-outline" aria-hidden="true"></ion-icon>
-        <ion-label>
-          <h2>{{ paquete.trackingCode }}</h2>
-          <p>{{ paquete.destinationHub }}</p>
-          <p>
-            {{ paquete.weightKg }} kg · {{ paquete.timestamp | date: 'HH:mm' }} · Prioridad {{
-            etiquetaPrioridad[paquete.priority] }}
-          </p>
-          @if (paquete.priority === 'CRITICAL' && paquete.status === 'IN_TRANSIT') {
-          <p class="aviso-critico">
-            <ion-icon name="alert-circle" aria-hidden="true"></ion-icon>
-            Inspección prioritaria
-          </p>
-          }
-        </ion-label>
-        <ion-badge slot="end" [color]="colorEstado[paquete.status]"> {{ etiquetaEstado[paquete.status] }} </ion-badge>
+      <ion-item lines="none" class="item-tarjeta">
+        <app-package-card [paquete]="paquete" (statusChange)="actualizarEstado($event)"></app-package-card>
       </ion-item>
 
       <ion-item-options side="end">

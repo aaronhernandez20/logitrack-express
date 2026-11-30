@@ -1,3 +1,8 @@
+ion-title.titulo {
+  text-align: start;
+  padding-inline-start: 16px;
+}
+
 .pendientes {
   padding-inline-end: 16px;
   font-weight: 600;
@@ -8,31 +13,10 @@ ion-segment-button {
   min-width: auto;
 }
 
-.paquete {
-  h2 {
-    font-weight: 700;
-    letter-spacing: 0.5px;
-  }
-}
-
-.paquete::part(native) {
-  border-left: 4px solid var(--ion-color-step-150, #d7d8da);
-}
-
-.paquete.critico::part(native) {
-  border-left-color: var(--ion-color-danger);
-}
-
-.paquete.rechazado h2 {
-  text-decoration: line-through;
-}
-
-.aviso-critico {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--ion-color-danger) !important;
-  font-weight: 600;
+.item-tarjeta {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --background: transparent;
 }
 
 .vacio {

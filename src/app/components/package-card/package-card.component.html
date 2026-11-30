@@ -1,0 +1,36 @@
+<ion-card
+  class="tarjeta"
+  [class.critico]="paquete().priority === 'CRITICAL'"
+  [class.rechazado]="paquete().status === 'REJECTED'"
+>
+  <ion-card-header>
+    <div class="cabecera">
+      <ion-card-title>{{ paquete().trackingCode }}</ion-card-title>
+      <ion-badge [color]="colorEstado[paquete().status]">{{ etiquetaEstado[paquete().status] }}</ion-badge>
+    </div>
+    <ion-card-subtitle>{{ paquete().destinationHub }}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>
+      {{ paquete().weightKg }} kg · {{ paquete().timestamp | date: 'HH:mm' }} · Prioridad
+      {{ etiquetaPrioridad[paquete().priority] }}
+    </p>
+
+    @if (paquete().priority === 'CRITICAL' && paquete().status === 'IN_TRANSIT') {
+      <p class="aviso-critico">
+        <ion-icon name="alert-circle" aria-hidden="true"></ion-icon>
+        Inspección prioritaria
+      </p>
+    }
+
+    <div class="acciones">
+      <ion-button color="success" [disabled]="paquete().status === 'INSPECTED'" (click)="cambiarEstado('INSPECTED')">
+        <ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button color="danger" [disabled]="paquete().status === 'REJECTED'" (click)="cambiarEstado('REJECTED')">
+        <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+      </ion-button>
+    </div>
+  </ion-card-content>
+</ion-card>

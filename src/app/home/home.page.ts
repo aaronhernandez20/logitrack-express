@@ -1,8 +1,7 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import type { SearchbarCustomEvent, SegmentCustomEvent } from '@ionic/angular';
+import { FormsModule } from '@angular/forms';
 import {
-  IonBadge,
+  IonButtons,
   IonContent,
   IonHeader,
   IonIcon,
@@ -20,8 +19,10 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { alertCircle, checkmarkCircleOutline, closeCircleOutline, cubeOutline } from 'ionicons/icons';
+import { checkmarkCircleOutline, closeCircleOutline, cubeOutline } from 'ionicons/icons';
 
+import type { PackageStatusChange } from '../components/package-card/package-card.component';
+import { PackageCardComponent } from '../components/package-card/package-card.component';
 import type { PackagePriority, PackageStatus } from '../models/package.model';
 import { PackageService } from '../services/package.service';
 
@@ -32,7 +33,7 @@ type PriorityFilter = PackagePriority | 'ALL';
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
   imports: [
-    DatePipe,
+    FormsModule,
     IonHeader,
     IonToolbar,
     IonTitle,
@@ -46,9 +47,10 @@ type PriorityFilter = PackagePriority | 'ALL';
     IonItem,
     IonItemOptions,
     IonItemOption,
-    IonBadge,
     IonIcon,
     IonNote,
+    IonButtons,
+    PackageCardComponent,
   ],
 })
 export class HomePage {
@@ -70,35 +72,12 @@ export class HomePage {
     });
   });
 
-  readonly etiquetaEstado: Record<PackageStatus, string> = {
-    IN_TRANSIT: 'En tránsito',
-    INSPECTED: 'Inspeccionado',
-    REJECTED: 'Rechazado',
-  };
-
-  readonly colorEstado: Record<PackageStatus, string> = {
-    IN_TRANSIT: 'warning',
-    INSPECTED: 'success',
-    REJECTED: 'danger',
-  };
-
-  readonly etiquetaPrioridad: Record<PackagePriority, string> = {
-    CRITICAL: 'Crítica',
-    STANDARD: 'Estándar',
-    LOW: 'Baja',
-  };
-
   constructor() {
-    addIcons({ alertCircle, checkmarkCircleOutline, closeCircleOutline, cubeOutline });
+    addIcons({ checkmarkCircleOutline, closeCircleOutline, cubeOutline });
   }
 
-  buscar(event: SearchbarCustomEvent): void {
-    const valor = event.detail.value;
-    this.textoBusqueda.set(valor ? valor : '');
-  }
-
-  cambiarPrioridad(event: SegmentCustomEvent): void {
-    this.prioridadSeleccionada.set(event.detail.value as PriorityFilter);
+  actualizarEstado(cambio: PackageStatusChange): void {
+    this.packageService.updateStatus(cambio.id, cambio.newStatus);
   }
 
   cambiarEstado(id: string, nuevoEstado: PackageStatus, sliding: IonItemSliding): void {
