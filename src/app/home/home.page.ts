@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import {
   IonButtons,
@@ -20,6 +21,7 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { checkmarkCircleOutline, closeCircleOutline, cubeOutline } from 'ionicons/icons';
+import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 
 import type { PackageStatusChange } from '../components/package-card/package-card.component';
 import { PackageCardComponent } from '../components/package-card/package-card.component';
@@ -59,10 +61,19 @@ export class HomePage {
   readonly textoBusqueda = signal('');
   readonly prioridadSeleccionada = signal<PriorityFilter>('ALL');
 
+  private readonly textoFiltrado = toSignal(
+    toObservable(this.textoBusqueda).pipe(
+      debounceTime(250),
+      map((texto) => texto.trim().toUpperCase()),
+      distinctUntilChanged(),
+    ),
+    { initialValue: '' },
+  );
+
   readonly pendingPackages = this.packageService.pendingPackages;
 
   readonly paquetesFiltrados = computed(() => {
-    const texto = this.textoBusqueda().trim().toUpperCase();
+    const texto = this.textoFiltrado();
     const prioridad = this.prioridadSeleccionada();
 
     return this.packageService.packages().filter((p) => {
