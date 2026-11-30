@@ -50,3 +50,8 @@ ion-card-title {
     min-height: 44px;
   }
 }
+
+.acciones ion-button.ion-focused {
+  outline: 3px solid var(--ion-color-dark);
+  outline-offset: 3px;
+}

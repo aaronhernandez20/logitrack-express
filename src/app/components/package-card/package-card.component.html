@@ -25,11 +25,21 @@
     }
 
     <div class="acciones">
-      <ion-button color="success" [disabled]="paquete().status === 'INSPECTED'" (click)="cambiarEstado('INSPECTED')">
-        <ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon>
+      <ion-button
+        color="success"
+        [disabled]="paquete().status === 'INSPECTED'"
+        [attr.aria-label]="'Marcar ' + paquete().trackingCode + ' como inspeccionado'"
+        (click)="cambiarEstado('INSPECTED')"
+      >
+        <ion-icon slot="icon-only" name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
       </ion-button>
-      <ion-button color="danger" [disabled]="paquete().status === 'REJECTED'" (click)="cambiarEstado('REJECTED')">
-        <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+      <ion-button
+        color="danger"
+        [disabled]="paquete().status === 'REJECTED'"
+        [attr.aria-label]="'Marcar ' + paquete().trackingCode + ' como rechazado'"
+        (click)="cambiarEstado('REJECTED')"
+      >
+        <ion-icon slot="icon-only" name="close-circle-outline" aria-hidden="true"></ion-icon>
       </ion-button>
     </div>
   </ion-card-content>
