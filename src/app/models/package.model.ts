@@ -5,11 +5,11 @@ export type PackageStatus = 'IN_TRANSIT' | 'INSPECTED' | 'REJECTED';
 export const TRACKING_CODE_PATTERN = /^LTK-\d{4}-ES$/;
 
 export interface WarehousePackage {
-  id: string;
-  trackingCode: string;
-  destinationHub: string;
-  weightKg: number;
-  priority: PackagePriority;
-  status: PackageStatus;
-  timestamp: Date;
+  readonly id: string;
+  readonly trackingCode: string;
+  readonly destinationHub: string;
+  readonly weightKg: number;
+  readonly priority: PackagePriority;
+  readonly status: PackageStatus;
+  readonly timestamp: Date;
 }
